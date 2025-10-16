@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Report</title>
+  <style>
+    table {
+      width: 60%;
+      border-collapse: collapse;
+      margin: 20px auto;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .low-mark {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">Student Marks Report</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Math</th>
+        <th>Science</th>
+        <th>English</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% students.forEach(student => { %>
+        <tr>
+          <td><%= student.name %></td>
+          <td class="<%= student.marks.math < 70 ? 'low-mark' : '' %>"><%= student.marks.math %></td>
+          <td class="<%= student.marks.science < 70 ? 'low-mark' : '' %>"><%= student.marks.science %></td>
+          <td class="<%= student.marks.english < 70 ? 'low-mark' : '' %>"><%= student.marks.english %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</body>
+</html>
+//js\
+const express = require("express");
+const app = express();
+const PORT = 3000;
+
+// Set EJS as view engine
+app.set("view engine", "ejs");
+
+// Sample data
+const students = [
+  { name: "Rahul", marks: { math: 80, science: 90, english: 70 } },
+  { name: "Priya", marks: { math: 60, science: 75, english: 85 } },
+  { name: "Aman", marks: { math: 95, science: 88, english: 92 } }
+];
+
+// Route to render EJS template
+app.get("/", (req, res) => {
+  res.render("student-report", { students });
+});
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
+
